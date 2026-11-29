@@ -3778,7 +3778,6 @@
     "job": "الشغلانة",
     "total": "الإجمالي",
     "legend": "المفتاح",
-    "unmarkedDays": "أيام مش متسجلة: {{n}}",
     "inAt": "حضر {{time}}",
     "outAt": "انصرف {{time}}",
     "markedBy": "سجّله {{name}}",
@@ -3817,6 +3816,44 @@
       "5": "ج",
       "6": "س",
       "7": "ح"
+    },
+    "rate": "نسبة الحضور",
+    "rateOf": "حضور {{rate}} · {{present}} من {{marked}} يوم متسجل",
+    "presentOfMarked": "{{present}} من {{marked}} يوم متسجل",
+    "noneMarked": "لسه مفيش أيام متسجلة",
+    "workersN": "عدد العمال: {{n}}",
+    "leaveSick": "إجازة ومرضي",
+    "leaveSickSplit": "إجازة {{leave}} · مرضي {{sick}}",
+    "allMarked": "كل الأيام متسجلة",
+    "presentOfDue": "{{present}} حاضر من {{due}}",
+    "hasNote": "عليه ملاحظة",
+    "footNote": "الصف الأخير: عدد الحاضرين في اليوم.",
+    "openWorker": "افتح شهر {{name}}",
+    "noDaysYet": "لسه مفيش أيام في الشهر ده.",
+    "noCheckOut": "من غير انصراف",
+    "notes": "الملاحظات",
+    "sheetDays": "الأيام",
+    "today": {
+      "title": "النهارده · {{date}}",
+      "in": "موجود دلوقتي",
+      "left": "انصرف",
+      "absent": "غايب",
+      "leave": "إجازة",
+      "sick": "مرضي",
+      "unmarked": "لسه متسجلش"
+    },
+    "followUp": {
+      "title": "محتاج متابعة مع الورشة",
+      "unmarked": "أيام مش متسجلة",
+      "none": "مفيش حاجة: كل الأيام اللي قبل النهارده متسجلة ومقفولة."
+    },
+    "col": {
+      "date": "التاريخ",
+      "status": "الحالة",
+      "checkIn": "الحضور",
+      "checkOut": "الانصراف",
+      "note": "ملاحظة",
+      "markedBy": "سجّله"
     }
   }
 }

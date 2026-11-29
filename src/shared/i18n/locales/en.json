@@ -3670,7 +3670,6 @@
     "job": "Job",
     "total": "Total",
     "legend": "Key",
-    "unmarkedDays": "{{n}} days not marked",
     "inAt": "In {{time}}",
     "outAt": "Out {{time}}",
     "markedBy": "Marked by {{name}}",
@@ -3709,6 +3708,44 @@
       "5": "F",
       "6": "S",
       "7": "S"
+    },
+    "rate": "Attendance",
+    "rateOf": "{{rate}} attendance · {{present}} of {{marked}} marked days",
+    "presentOfMarked": "{{present}} of {{marked}} marked days",
+    "noneMarked": "No days marked yet",
+    "workersN": "Workers: {{n}}",
+    "leaveSick": "Leave & sick",
+    "leaveSickSplit": "Leave {{leave}} · Sick {{sick}}",
+    "allMarked": "Every day marked",
+    "presentOfDue": "{{present}} of {{due}} present",
+    "hasNote": "Has a note",
+    "footNote": "Bottom row: how many were present that day.",
+    "openWorker": "Open {{name}}'s month",
+    "noDaysYet": "No days yet this month.",
+    "noCheckOut": "No check-out",
+    "notes": "Notes",
+    "sheetDays": "Days",
+    "today": {
+      "title": "Today · {{date}}",
+      "in": "In now",
+      "left": "Left",
+      "absent": "Absent",
+      "leave": "Leave",
+      "sick": "Sick",
+      "unmarked": "Not marked yet"
+    },
+    "followUp": {
+      "title": "To follow up with the garage",
+      "unmarked": "Days not marked",
+      "none": "Nothing to chase: every day before today is marked and closed."
+    },
+    "col": {
+      "date": "Date",
+      "status": "Status",
+      "checkIn": "Check-in",
+      "checkOut": "Check-out",
+      "note": "Note",
+      "markedBy": "Marked by"
     }
   }
 }
