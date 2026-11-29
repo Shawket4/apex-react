@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { AttendanceMonth, AttendanceTotals } from '@/entities/maintenance/schemas';
 import { formatCairoDay } from '@/shared/lib/cairo';
 import { cn } from '@/shared/lib/cn';
-import { KIND_TONE, SHOWN, cellTitle, kindCode } from './lib';
+import { KIND_TONE, SHOWN, cellTitle, formatRate, kindCode, type MonthSummary } from './lib';
 
 const PINNED: { key: keyof AttendanceTotals; label: string; tone: string }[] = [
   { key: 'present', label: 'attendance.totals.present', tone: 'text-success' },
@@ -16,15 +16,30 @@ const LAST = PINNED.length - 1;
 /**
  * The month as the garage marked it: workers down, days across. The name and
  * the month's totals stay put while the days scroll; the grid opens on today.
+ * The foot counts who was in each day. A worker's name opens their month.
  */
-export function AttendanceGrid({ month }: { month: AttendanceMonth }) {
+export function AttendanceGrid({
+  month,
+  summary,
+  onOpenWorker,
+}: {
+  month: AttendanceMonth;
+  summary: MonthSummary;
+  onOpenWorker: (workerId: string) => void;
+}) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const scroller = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
-    scroller.current
-      ?.querySelector<HTMLElement>('[data-today]')
-      ?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    // Scroll the grid only: scrollIntoView also scrolled the page down to it.
+    // A screen-space delta needs no RTL branch: +scrollLeft moves the view the
+    // same way in both directions.
+    const box = scroller.current;
+    const today = box?.querySelector<HTMLElement>('[data-today]');
+    if (!box || !today) return;
+    const b = box.getBoundingClientRect();
+    const d = today.getBoundingClientRect();
+    box.scrollLeft += d.left + d.width / 2 - (b.left + b.width / 2);
   }, [month.month]);
 
   // The name always stays put; the totals join it from tablet width up (on a
@@ -80,23 +95,27 @@ export function AttendanceGrid({ month }: { month: AttendanceMonth }) {
           </tr>
         </thead>
         <tbody>
-          {month.workers.map((w) => (
+          {summary.workers.map(({ worker: w, rate }) => (
             <tr key={w.worker_id}>
               <th
                 scope="row"
-                className={cn(
-                  pinned,
-                  'start-0 w-32 min-w-32 border-b px-3 py-1.5 text-start md:w-44 md:min-w-44',
-                )}
+                className={cn(pinned, 'start-0 w-32 min-w-32 border-b p-0 md:w-44 md:min-w-44')}
               >
-                <div className="max-w-28 truncate text-sm font-medium [unicode-bidi:plaintext] md:max-w-40">
-                  {w.name}
-                </div>
-                {w.job && (
-                  <div className="max-w-28 truncate text-[11px] font-normal text-muted-foreground [unicode-bidi:plaintext] md:max-w-40">
-                    {w.job}
-                  </div>
-                )}
+                <button
+                  type="button"
+                  onClick={() => onOpenWorker(w.worker_id)}
+                  aria-label={t('attendance.openWorker', { name: w.name })}
+                  className="block w-full px-3 py-1.5 text-start transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                >
+                  <span className="block max-w-28 truncate text-sm font-medium text-primary underline-offset-2 [unicode-bidi:plaintext] hover:underline md:max-w-40">
+                    {w.name}
+                  </span>
+                  {w.job && (
+                    <span className="block max-w-28 truncate text-[11px] font-normal text-muted-foreground [unicode-bidi:plaintext] md:max-w-40">
+                      {w.job}
+                    </span>
+                  )}
+                </button>
               </th>
               {PINNED.map((c, i) => (
                 <td
@@ -110,6 +129,15 @@ export function AttendanceGrid({ month }: { month: AttendanceMonth }) {
                   )}
                 >
                   {w.totals[c.key] > 0 ? w.totals[c.key] : '—'}
+                  {/* The rate rides under the present count: one column fewer to pin. */}
+                  {c.key === 'present' && (
+                    <span
+                      className="block text-[10px] font-normal text-muted-foreground"
+                      title={t('attendance.rate')}
+                    >
+                      {formatRate(rate)}
+                    </span>
+                  )}
                 </td>
               ))}
               {w.cells.map((c, i) => {
@@ -124,12 +152,18 @@ export function AttendanceGrid({ month }: { month: AttendanceMonth }) {
                       title={title}
                       aria-label={title ? `${w.name} — ${title}` : undefined}
                       className={cn(
-                        'grid h-8 min-w-7 place-items-center rounded-md text-xs font-semibold',
+                        'relative grid h-8 min-w-7 place-items-center rounded-md text-xs font-semibold',
                         KIND_TONE[c.kind] ?? '',
                         d.is_today && c.kind !== 'future' && 'ring-2 ring-primary/50',
                       )}
                     >
                       {kindCode(c.kind, t)}
+                      {c.note && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute end-0.5 top-0.5 h-1.5 w-1.5 rounded-full bg-warning"
+                        />
+                      )}
                     </span>
                   </td>
                 );
@@ -153,9 +187,29 @@ export function AttendanceGrid({ month }: { month: AttendanceMonth }) {
                 )}
               >
                 {month.totals[c.key]}
+                {c.key === 'present' && (
+                  <span className="block text-[10px] font-normal text-muted-foreground">
+                    {formatRate(summary.rate)}
+                  </span>
+                )}
               </td>
             ))}
-            <td colSpan={month.days.length} />
+            {summary.perDay.map((n, i) => {
+              const title =
+                n.due > 0
+                  ? t('attendance.presentOfDue', { present: n.present, due: n.due })
+                  : undefined;
+              return (
+                <td
+                  key={month.days[i].date}
+                  title={title}
+                  aria-label={title}
+                  className="px-0.5 py-2 text-center font-medium tabular-nums text-muted-foreground"
+                >
+                  {n.due > 0 ? n.present : ''}
+                </td>
+              );
+            })}
           </tr>
         </tfoot>
       </table>
@@ -185,6 +239,16 @@ export function AttendanceLegend() {
           {t(`attendance.status.${k}`)}
         </li>
       ))}
+      <li className="inline-flex items-center gap-1.5">
+        <span
+          className="relative grid h-6 w-6 place-items-center rounded bg-muted"
+          aria-hidden="true"
+        >
+          <span className="absolute end-0.5 top-0.5 h-1.5 w-1.5 rounded-full bg-warning" />
+        </span>
+        {t('attendance.hasNote')}
+      </li>
+      <li>{t('attendance.footNote')}</li>
     </ul>
   );
 }
