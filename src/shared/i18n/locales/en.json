@@ -3657,32 +3657,36 @@
   },
   "attendance": {
     "title": "Garage attendance",
-    "subtitle": "Who was in at the garage, day by day. View only: days are marked in the garage app.",
+    "subtitle": "Clock-in and clock-out times as the garage records them. View only.",
     "prevMonth": "Previous month",
     "nextMonth": "Next month",
     "thisMonth": "This month",
     "export": "Excel",
     "exportFile": "garage-attendance",
     "exportTitle": "Garage attendance — {{month}}",
-    "sheetGrid": "Sheet",
-    "sheetTotals": "Totals",
+    "sheetGrid": "Timesheet",
+    "sheetDays": "Days",
     "worker": "Worker",
-    "job": "Job",
-    "total": "Total",
-    "legend": "Key",
+    "hm": "{{h}}h {{m}}m",
+    "stillIn": "Still clocked in",
+    "noClockOut": "No clock-out",
+    "totalHours": "Total hours this month",
+    "monthHours": "{{hours}} this month",
     "inAt": "In {{time}}",
     "outAt": "Out {{time}}",
     "markedBy": "Marked by {{name}}",
+    "col": {
+      "date": "Date",
+      "status": "Status",
+      "checkIn": "Clock-in",
+      "checkOut": "Clock-out",
+      "hours": "Hours",
+      "note": "Note",
+      "markedBy": "Marked by"
+    },
     "empty": {
       "title": "No workers this month",
       "description": "Workers are added in the garage app, under Attendance."
-    },
-    "totals": {
-      "present": "Present",
-      "absent": "Absent",
-      "leave": "Leave",
-      "sick": "Sick",
-      "unmarked": "Not marked"
     },
     "status": {
       "present": "Present",
@@ -3693,13 +3697,6 @@
       "outside": "Not on the list",
       "future": "Not yet"
     },
-    "code": {
-      "present": "P",
-      "absent": "A",
-      "leave": "V",
-      "sick": "S",
-      "unmarked": "?"
-    },
     "weekdayShort": {
       "1": "M",
       "2": "T",
@@ -3708,44 +3705,6 @@
       "5": "F",
       "6": "S",
       "7": "S"
-    },
-    "rate": "Attendance",
-    "rateOf": "{{rate}} attendance · {{present}} of {{marked}} marked days",
-    "presentOfMarked": "{{present}} of {{marked}} marked days",
-    "noneMarked": "No days marked yet",
-    "workersN": "Workers: {{n}}",
-    "leaveSick": "Leave & sick",
-    "leaveSickSplit": "Leave {{leave}} · Sick {{sick}}",
-    "allMarked": "Every day marked",
-    "presentOfDue": "{{present}} of {{due}} present",
-    "hasNote": "Has a note",
-    "footNote": "Bottom row: how many were present that day.",
-    "openWorker": "Open {{name}}'s month",
-    "noDaysYet": "No days yet this month.",
-    "noCheckOut": "No check-out",
-    "notes": "Notes",
-    "sheetDays": "Days",
-    "today": {
-      "title": "Today · {{date}}",
-      "in": "In now",
-      "left": "Left",
-      "absent": "Absent",
-      "leave": "Leave",
-      "sick": "Sick",
-      "unmarked": "Not marked yet"
-    },
-    "followUp": {
-      "title": "To follow up with the garage",
-      "unmarked": "Days not marked",
-      "none": "Nothing to chase: every day before today is marked and closed."
-    },
-    "col": {
-      "date": "Date",
-      "status": "Status",
-      "checkIn": "Check-in",
-      "checkOut": "Check-out",
-      "note": "Note",
-      "markedBy": "Marked by"
     }
   }
 }

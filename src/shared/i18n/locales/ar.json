@@ -3765,32 +3765,36 @@
   },
   "attendance": {
     "title": "حضور الورشة",
-    "subtitle": "مين كان في الورشة يوم بيوم. للعرض بس: الأيام بتتسجل من برنامج الورشة.",
+    "subtitle": "مواعيد الحضور والانصراف زي ما الورشة بتسجلها. للعرض بس.",
     "prevMonth": "الشهر اللي قبله",
     "nextMonth": "الشهر اللي بعده",
     "thisMonth": "الشهر ده",
     "export": "Excel",
     "exportFile": "حضور-الورشة",
     "exportTitle": "حضور عمال الورشة — {{month}}",
-    "sheetGrid": "الكشف",
-    "sheetTotals": "الإجمالي",
+    "sheetGrid": "كشف الحضور",
+    "sheetDays": "الأيام",
     "worker": "العامل",
-    "job": "الشغلانة",
-    "total": "الإجمالي",
-    "legend": "المفتاح",
+    "hm": "{{h}} س {{m}} د",
+    "stillIn": "لسه في الورشة",
+    "noClockOut": "من غير انصراف",
+    "totalHours": "إجمالي الساعات في الشهر",
+    "monthHours": "{{hours}} في الشهر",
     "inAt": "حضر {{time}}",
     "outAt": "انصرف {{time}}",
     "markedBy": "سجّله {{name}}",
+    "col": {
+      "date": "التاريخ",
+      "status": "الحالة",
+      "checkIn": "الحضور",
+      "checkOut": "الانصراف",
+      "hours": "الساعات",
+      "note": "ملاحظة",
+      "markedBy": "سجّله"
+    },
     "empty": {
       "title": "مفيش عمال في الشهر ده",
       "description": "العمال بيتضافوا من برنامج الورشة، من صفحة الحضور."
-    },
-    "totals": {
-      "present": "حضور",
-      "absent": "غياب",
-      "leave": "إجازة",
-      "sick": "مرضي",
-      "unmarked": "مش متسجل"
     },
     "status": {
       "present": "حاضر",
@@ -3801,13 +3805,6 @@
       "outside": "مش في الكشف",
       "future": "لسه مجاش"
     },
-    "code": {
-      "present": "ح",
-      "absent": "غ",
-      "leave": "إ",
-      "sick": "م",
-      "unmarked": "؟"
-    },
     "weekdayShort": {
       "1": "ن",
       "2": "ث",
@@ -3816,44 +3813,6 @@
       "5": "ج",
       "6": "س",
       "7": "ح"
-    },
-    "rate": "نسبة الحضور",
-    "rateOf": "حضور {{rate}} · {{present}} من {{marked}} يوم متسجل",
-    "presentOfMarked": "{{present}} من {{marked}} يوم متسجل",
-    "noneMarked": "لسه مفيش أيام متسجلة",
-    "workersN": "عدد العمال: {{n}}",
-    "leaveSick": "إجازة ومرضي",
-    "leaveSickSplit": "إجازة {{leave}} · مرضي {{sick}}",
-    "allMarked": "كل الأيام متسجلة",
-    "presentOfDue": "{{present}} حاضر من {{due}}",
-    "hasNote": "عليه ملاحظة",
-    "footNote": "الصف الأخير: عدد الحاضرين في اليوم.",
-    "openWorker": "افتح شهر {{name}}",
-    "noDaysYet": "لسه مفيش أيام في الشهر ده.",
-    "noCheckOut": "من غير انصراف",
-    "notes": "الملاحظات",
-    "sheetDays": "الأيام",
-    "today": {
-      "title": "النهارده · {{date}}",
-      "in": "موجود دلوقتي",
-      "left": "انصرف",
-      "absent": "غايب",
-      "leave": "إجازة",
-      "sick": "مرضي",
-      "unmarked": "لسه متسجلش"
-    },
-    "followUp": {
-      "title": "محتاج متابعة مع الورشة",
-      "unmarked": "أيام مش متسجلة",
-      "none": "مفيش حاجة: كل الأيام اللي قبل النهارده متسجلة ومقفولة."
-    },
-    "col": {
-      "date": "التاريخ",
-      "status": "الحالة",
-      "checkIn": "الحضور",
-      "checkOut": "الانصراف",
-      "note": "ملاحظة",
-      "markedBy": "سجّله"
     }
   }
 }
